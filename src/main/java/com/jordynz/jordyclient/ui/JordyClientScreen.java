@@ -7,6 +7,7 @@ import com.jordynz.jordyclient.service.BalanceManager;
 import com.jordynz.jordyclient.service.DonutRegionService;
 import com.jordynz.jordyclient.util.MoneyParser;
 import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -541,7 +542,7 @@ public class JordyClientScreen extends Screen {
 
     private void renderAuctionsPage(GuiGraphicsExtractor graphics) {
         graphics.text(this.font, Component.literal("Select Auction Item:"), contentX, contentY + 18, 0xFF94A3B8, false);
-        graphics.renderItem(selectedAuctionStack, contentX + contentW - 24, contentY + 32);
+        graphics.item(selectedAuctionStack, contentX + contentW - 24, contentY + 32);
 
         graphics.text(this.font, Component.literal("Min Bid ($):"), contentX, contentY + 60, 0xFF94A3B8, false);
         graphics.text(this.font, Component.literal("Est. Worth ($):"), contentX + 120, contentY + 60, 0xFF94A3B8, false);
@@ -641,45 +642,53 @@ public class JordyClientScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubled) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            double mx = event.x();
+            double my = event.y();
             for (JordyConfig.HudTextEntry entry : JordyConfig.data.hudTexts) {
                 if (!entry.visible) continue;
                 int w = (int) (this.font.width(entry.text) * entry.scale) + 8;
                 int h = (int) (10 * entry.scale) + 6;
-                if (mouseX >= entry.x - 4 && mouseX <= entry.x + w && mouseY >= entry.y - 4 && mouseY <= entry.y + h) {
+                if (mx >= entry.x - 4 && mx <= entry.x + w && my >= entry.y - 4 && my <= entry.y + h) {
                     draggingHudId = entry.id;
-                    dragOffsetX = (int) mouseX - entry.x;
-                    dragOffsetY = (int) mouseY - entry.y;
+                    dragOffsetX = (int) mx - entry.x;
+                    dragOffsetY = (int) my - entry.y;
                     return true;
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubled);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
         if (draggingHudId != null) {
+            double mx = event.x();
+            double my = event.y();
             for (JordyConfig.HudTextEntry entry : JordyConfig.data.hudTexts) {
                 if (entry.id.equals(draggingHudId)) {
-                    entry.x = (int) mouseX - dragOffsetX;
-                    entry.y = (int) mouseY - dragOffsetY;
+                    entry.x = (int) mx - dragOffsetX;
+                    entry.y = (int) my - dragOffsetY;
                     return true;
                 }
             }
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(event, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
         if (draggingHudId != null) {
             draggingHudId = null;
             JordyConfig.save();
             return true;
         }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(event);
+    }
+
+    private double deltaXOrZero() {
+        return 0.0;
     }
 
     @Override
