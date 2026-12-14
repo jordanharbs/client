@@ -11,7 +11,8 @@ import java.util.List;
 public class AuctionManager {
     public record PaymentEvent(String payer, double amount, long timestampMs) {}
 
-    private static ItemStack auctionItem = new ItemStack(Items.DIAMOND_SWORD);
+    // Lazy/deferred initialization so ItemStack does not touch Holder components before registry binding
+    private static ItemStack auctionItem = ItemStack.EMPTY;
     private static double minimumBid = 10_000.0;
     private static double estimatedWorth = 100_000.0;
     private static int durationSeconds = 60;
@@ -27,7 +28,19 @@ public class AuctionManager {
     private static PaymentEvent activeBanner = null;
     private static int bannerTicksRemaining = 0;
 
-    public static void init() {}
+    public static void init() {
+        ensureAuctionItem();
+    }
+
+    private static void ensureAuctionItem() {
+        if (auctionItem == null || auctionItem.isEmpty()) {
+            try {
+                auctionItem = new ItemStack(Items.DIAMOND_SWORD);
+            } catch (Exception ignored) {
+                auctionItem = ItemStack.EMPTY;
+            }
+        }
+    }
 
     public static void tick(Minecraft mc) {
         if (running && remainingTicks > 0) {
@@ -48,7 +61,12 @@ public class AuctionManager {
     }
 
     public static void startAuction(ItemStack item, double minBid, double worth, int seconds) {
-        auctionItem = item.isEmpty() ? new ItemStack(Items.NETHER_STAR) : item.copy();
+        ensureAuctionItem();
+        if (item == null || item.isEmpty()) {
+            auctionItem = new ItemStack(Items.NETHER_STAR);
+        } else {
+            auctionItem = item.copy();
+        }
         minimumBid = Math.max(1.0, minBid);
         estimatedWorth = Math.max(0.0, worth);
         durationSeconds = Math.max(5, seconds);
@@ -89,10 +107,15 @@ public class AuctionManager {
         }
     }
 
-    public static ItemStack getAuctionItem() { return auctionItem; }
-    public static void setAuctionItem(ItemStack stack) {
-        if (!stack.isEmpty()) auctionItem = stack.copy();
+    public static ItemStack getAuctionItem() {
+        ensureAuctionItem();
+        return auctionItem;
     }
+
+    public static void setAuctionItem(ItemStack stack) {
+        if (stack != null && !stack.isEmpty()) auctionItem = stack.copy();
+    }
+
     public static double getMinimumBid() { return minimumBid; }
     public static double getEstimatedWorth() { return estimatedWorth; }
     public static int getDurationSeconds() { return durationSeconds; }
