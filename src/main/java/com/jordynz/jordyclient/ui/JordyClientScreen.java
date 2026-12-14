@@ -109,12 +109,6 @@ public class JordyClientScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        // Intentionally empty: we draw our own full-screen dark scrim & window inside extractRenderState
-        // so vanilla blur/background never overlaps or obscures UI elements.
-    }
-
-    @Override
     protected void init() {
         super.init();
         if (currentAuctionStack == null || currentAuctionStack.isEmpty()) {
