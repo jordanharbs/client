@@ -6,7 +6,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class MoneyParser {
-    private static final Pattern AMOUNT_PATTERN = Pattern.compile("\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*([kKmMbBtT])?");
+    private static final Pattern AMOUNT_PATTERN = Pattern.compile("\\$?\\s*([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([kKmMbBtT])?");
     private static final DecimalFormat DEC = new DecimalFormat("#,##0.##");
 
     public static double parseAmount(String raw) {
