@@ -10,7 +10,7 @@ public class ChatInterceptor {
     // Matches DonutSMP / Essentials payment formats like:
     // "PlayerName paid you $1,000" or "[DonutSMP] PlayerName paid you 50k"
     private static final Pattern PAID_YOU_PATTERN = Pattern.compile(
-            "(?:^|\]\s*|\s)([A-Za-z0-9_]{3,16})\s+paid\s+you\s+\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?\s*[kKmMbBtT]?)",
+            "(?:^|\\]\\s*|\\s)([A-Za-z0-9_]{3,16})\\s+paid\\s+you\\s+\\$?\\s*([0-9][0-9,]*(?:\\.[0-9]+)?\\s*[kKmMbBtT]?)",
             Pattern.CASE_INSENSITIVE
     );
 
