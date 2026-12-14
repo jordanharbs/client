@@ -51,7 +51,7 @@ public class JordyClientMod implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
-                if (client.gui.screen == null) {
+                if (client.gui.screen() == null) {
                     client.gui.setScreen(new JordyClientScreen());
                 }
             }
