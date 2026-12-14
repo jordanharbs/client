@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 
 public class BalanceManager {
     private static final Pattern CHAT_BAL_PATTERN = Pattern.compile(
-            "(?:balance|money|bal)\s*[:\-]?\s*\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?\s*[kKmMbBtT]?)",
+            "(?:balance|money|bal)\\s*[:\\-]?\\s*\\$?\\s*([0-9][0-9,]*(?:\\.[0-9]+)?\\s*[kKmMbBtT]?)",
             Pattern.CASE_INSENSITIVE
     );
 
