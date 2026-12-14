@@ -32,10 +32,10 @@ public class JordyHudOverlay {
         if (JordyConfig.data.showAuctionHud && AuctionManager.isRunning()) {
             int x = JordyConfig.data.auctionHudX;
             int y = JordyConfig.data.auctionHudY;
-            int w = 175;
-            int h = 64;
+            int w = 180;
+            int h = 66;
 
-            graphics.fill(x, y, x + w, y + h, 0xCC10131C);
+            graphics.fill(x, y, x + w, y + h, 0xE60B0F19);
             graphics.outline(x, y, w, h, 0xFF6366F1);
             graphics.fill(x, y, x + w, y + 3, 0xFF818CF8);
 
@@ -45,7 +45,7 @@ public class JordyHudOverlay {
             graphics.text(mc.font, Component.literal("AUCTION: " + itemName), x + 28, y + 9, 0xFFFFFFFF, true);
 
             int secs = AuctionManager.getRemainingSeconds();
-            int timerColor = secs <= 10 ? 0xFFFF5555 : 0xFF55FF55;
+            int timerColor = secs <= 10 ? 0xFFFF5555 : 0xFF34D399;
             graphics.text(mc.font, Component.literal("Time: " + secs + "s"), x + 28, y + 20, timerColor, true);
 
             String meta = "Min: " + MoneyParser.formatShort(AuctionManager.getMinimumBid())
@@ -61,23 +61,21 @@ public class JordyHudOverlay {
         AuctionManager.PaymentEvent banner = AuctionManager.getActiveBanner();
         if (JordyConfig.data.showPaymentPopups && banner != null && AuctionManager.getBannerTicksRemaining() > 0) {
             int sw = graphics.guiWidth();
-            int bw = 220;
-            int bh = 38;
+            int bw = 230;
+            int bh = 40;
             int bx = (sw - bw) / 2;
 
             int rem = AuctionManager.getBannerTicksRemaining();
             float slide = rem > 95 ? (110 - rem) / 15.0f : (rem < 15 ? rem / 15.0f : 1.0f);
-            int by = (int) (-bh + slide * (bh + 18));
+            int by = (int) (-bh + slide * (bh + 20));
 
             int pulse = (animTick % 10 < 5) ? 0xFF10B981 : 0xFFFACC15;
-            graphics.fill(bx, by, bx + bw, by + bh, 0xE60F172A);
+            graphics.fill(bx, by, bx + bw, by + bh, 0xF00B0F19);
             graphics.outline(bx, by, bw, bh, pulse);
             graphics.fill(bx, by, bx + 4, by + bh, 0xFF10B981);
 
-            String title = "PAYMENT RECEIVED!";
-            String sub = banner.payer() + " paid you " + MoneyParser.formatShort(banner.amount());
-            graphics.text(mc.font, Component.literal(title), bx + 12, by + 7, 0xFF34D399, true);
-            graphics.text(mc.font, Component.literal(sub), bx + 12, by + 20, 0xFFFFFFFF, true);
+            graphics.text(mc.font, Component.literal("PAYMENT RECEIVED!"), bx + 12, by + 7, 0xFF34D399, true);
+            graphics.text(mc.font, Component.literal(banner.payer() + " paid you " + MoneyParser.formatShort(banner.amount())), bx + 12, by + 21, 0xFFFFFFFF, true);
         }
     }
 }
